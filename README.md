@@ -20,3 +20,17 @@ POST `/admin/teams`, `/admin/prompts {name,template}`, `/admin/prompts/{name}/pr
 
 ## Known limits
 Gateway, control plane and trace writer are one service (the brief expects several). Queue, limits and cache are in memory, so run one instance. Budgets can overshoot under concurrency. PII in streamed output is not redacted. No load test, shadow traffic or MCP server yet.
+
+## Live
+- Render (main): https://tomato-gateway-zgnl.onrender.com
+- Vercel (forwards to Render): https://tomato-gateway.vercel.app
+
+## Sample eval run (2 cases, smoke check only)
+| version | provider | accuracy | avg ms | INR |
+|---|---|---|---|---|
+| 1 | groq | 1.00 | 198 | 0.02 |
+| 1 | gemini | 1.00 | 632 | <0.01 |
+| 2 | groq | 1.00 | 255 | 0.02 |
+| 2 | gemini | 1.00 | 2382 | <0.01 |
+
+INR values use placeholder token prices.
