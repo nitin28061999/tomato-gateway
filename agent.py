@@ -10,7 +10,7 @@ def issue_refund(order_id):
 TOOLS = [{"type": "function", "function": {"name": f, "description": d, "parameters": {"type": "object",
     "properties": {"order_id": {"type": "string"}}, "required": ["order_id"]}}}
     for f, d in [("get_order", "Look up an order"), ("issue_refund", "Refund an eligible order")]]
-msgs = [{"role": "system", "content": "You resolve Tomato refunds. Check the order before refunding."},
+msgs = [{"role": "system", "content": "You resolve Tomato refunds. Check the order before refunding. All amounts are in Indian rupees (INR)."},
         {"role": "user", "content": " ".join(sys.argv[1:]) or "Order T100 never arrived, refund me."}]
 for _ in range(5):
     r = httpx.post(os.getenv("GATEWAY", "http://localhost:8000")+"/v1/chat/completions", timeout=60,
