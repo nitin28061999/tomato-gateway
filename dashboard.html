@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tomato gateway</title>
+<style>:root{color-scheme:light dark}body{font:15px system-ui;max-width:900px;margin:24px auto;padding:0 16px}h1{color:#c0311f}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #8884;padding:4px;text-align:left}div{overflow-x:auto}</style>
+<h1>Tomato gateway</h1><input id=k type=password placeholder="Admin token"> <button onclick=load()>Load stats</button><p id=s></p><div><table id=t></table></div>
+<script>async function load(){const r=await fetch('/admin/stats',{headers:{'x-admin-token':k.value}});if(!r.ok){s.textContent='Check the admin token.';return}const d=await r.json();
+s.textContent=`p50 ${d.p50_ms.toFixed(0)} ms, p95 ${d.p95_ms.toFixed(0)} ms, errors ${(d.error_rate*100).toFixed(1)}%, cache hits ${(d.cache_hit_rate*100).toFixed(1)}%. Spend (INR): ${JSON.stringify(d.spend_inr)}`;
+t.replaceChildren();const c=['team','route','provider','ptok','ctok','inr','ms','cache','fallback','status'];[c,...d.traces.map(x=>c.map(n=>x[n]))].forEach(row=>{const tr=t.insertRow();row.forEach(v=>tr.insertCell().textContent=v)})}</script>
